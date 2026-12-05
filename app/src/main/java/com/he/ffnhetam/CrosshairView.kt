@@ -8,7 +8,7 @@ import android.view.View
 
 class CrosshairView(context: Context) : View(context) {
 
-    @Volatile var enabled: Boolean = true
+    @Volatile var isCrosshairEnabled: Boolean = true
     @Volatile var style: Int = STYLE_DOT_RING
     @Volatile var color: Int = Color.argb(230, 0, 255, 128)
     @Volatile var size: Float = 28f
@@ -21,7 +21,7 @@ class CrosshairView(context: Context) : View(context) {
     }
 
     override fun onDraw(canvas: Canvas) {
-        if (!enabled) return
+        if (!isCrosshairEnabled) return
         paint.color = color
         paint.strokeWidth = thickness
         val cx = width / 2f
