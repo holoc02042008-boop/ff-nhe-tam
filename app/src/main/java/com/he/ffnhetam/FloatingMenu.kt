@@ -52,7 +52,7 @@ class FloatingMenu(
         val r = width / 2f - 6f
         canvas.drawCircle(cx, cy, r, circlePaint)
         canvas.drawCircle(cx, cy, r, ringPaint)
-        canvas.drawText(if (crosshair.enabled) "O" else ".", cx, cy + 14f, textPaint)
+        canvas.drawText(if (crosshair.isCrosshairEnabled) "O" else ".", cx, cy + 14f, textPaint)
     }
 
     private fun screenBounds(): Rect {
@@ -112,7 +112,7 @@ class FloatingMenu(
                         onLower()
                     }
                 } else {
-                    crosshair.enabled = !crosshair.enabled
+                    crosshair.isCrosshairEnabled = !crosshair.isCrosshairEnabled
                     crosshair.postInvalidate()
                     performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
                     invalidate()
