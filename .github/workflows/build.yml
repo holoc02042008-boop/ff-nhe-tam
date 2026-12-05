@@ -22,11 +22,10 @@ jobs:
         with:
           gradle-version: 8.5
 
-      - name: set up android sdk
-        uses: android-actions/setup-android@v3
-
       - name: build debug apk
         run: gradle assembleDebug --no-daemon
+        env:
+          ANDROID_HOME: /usr/local/lib/android/sdk
 
       - name: upload apk
         uses: actions/upload-artifact@v4
