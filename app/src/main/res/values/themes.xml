@@ -1,3 +1,3 @@
 <resources>
-    <style name="Theme.FFNheTam" parent="Theme.Material.DayNight.NoActionBar"/>
+    <style name="Theme.FFNheTam" parent="Theme.AppCompat.DayNight.NoActionBar"/>
 </resources>
