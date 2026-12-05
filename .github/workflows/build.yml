@@ -17,14 +17,16 @@ jobs:
           distribution: temurin
           java-version: '17'
 
+      - name: setup gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: 8.5
+
       - name: set up android sdk
         uses: android-actions/setup-android@v3
 
-      - name: gradle wrapper
-        run: gradle wrapper --gradle-version 8.5
-
       - name: build debug apk
-        run: ./gradlew :app:assembleDebug --no-daemon
+        run: gradle assembleDebug --no-daemon
 
       - name: upload apk
         uses: actions/upload-artifact@v4
